@@ -1,14 +1,11 @@
 services:
   - type: web
-    name: francis-mampuya-portfolio
-    runtime: static
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
-    headers:
-      - path: /*
-        name: Cache-Control
-        value: public, max-age=31536000, immutable
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    name: mampuan-portfolio
+    runtime: node
+    repo: https://github.com/mindombemarc/mampuya
+    rootDir: portfolio
+    buildCommand: yarn install && yarn build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 18.18.2
