@@ -22,3 +22,28 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# 1. Ajouter les images au .gitignore
+echo "*.jpg" >> .gitignore
+echo "*.png" >> .gitignore
+echo "*.jpeg" >> .gitignore
+echo "*.gif" >> .gitignore
+echo "portfolio/public/*.jpg" >> .gitignore
+echo "portfolio/public/*.png" >> .gitignore
+
+# 2. Retirer les images déjà suivies par Git
+git rm --cached *.jpg *.png 2>/dev/null
+git rm --cached portfolio/public/*.jpg 2>/dev/null
+git rm --cached portfolio/public/*.png 2>/dev/null
+
+# 3. Ajouter .gitignore
+git add .gitignore
+
+# 4. Ajouter le reste des fichiers
+git add .
+
+# 5. Committer
+git commit -m "Exclusion des images du versionnement"
+
+# 6. Pousser
+git push origin main
